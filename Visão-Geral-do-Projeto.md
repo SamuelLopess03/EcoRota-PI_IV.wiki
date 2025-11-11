@@ -18,7 +18,7 @@ O projeto visa exibir informações relevantes a respeito da RECICRATIU:
 
 ## 🧠 Inteligência e Inovação
 
-A proposta do EcoRota se destaca por integrar **tecnologia**, **cidadania ** e **sustentabilidade**. A exibição dos dados em tempo real torna a comunicação mais ágil e precisa, incentivando ainda mais o envolvimento da população e interessados e fortalecendo o senso de responsabilidade ambiental.
+A proposta do EcoRota se destaca por integrar **tecnologia**, **cidadania** e **sustentabilidade**. A exibição dos dados em tempo real torna a comunicação mais ágil e precisa, incentivando ainda mais o envolvimento da população e interessados e fortalecendo o senso de responsabilidade ambiental.
 
 ## 🏙️ Impacto Esperado
 - Redução de focos de lixo acumulado.
