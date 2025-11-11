@@ -9,4 +9,16 @@ Até dia 17/11 '25.
 
 ## Marco 2
 
-## Marco 3
+* Sistema implementado com todas as funcionalidades.
+* Banco de dados implementado.
+* Protótipos de alta fidelidade implementados.
+* Demonstração das funcionalidades.
+* Integração entre Frontend e Backend.
+* Documentação técnica.
+* Relatório de aplicação dos conceitos de cada disciplina.
+* Apresentação final do projeto, com demonstração do funcionamento.
+
+## Avaliação Final
+
+* Demonstração do sistema em funcionamento com as funcionalidades restantes
+* Entrega da documentação completa
