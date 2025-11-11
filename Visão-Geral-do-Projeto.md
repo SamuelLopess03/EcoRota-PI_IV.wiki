@@ -2,22 +2,27 @@
 
 ## 🌱 Introdução
 
-O **EcoRota** é um sistema inteligente de coleta de resíduos sólidos desenvolvido como parte do **Projeto Integrador IV** da _Universidade Federal do Ceará (UFC)_. Seu foco principal é atender às necessidades da comunidade de **Crateús–CE**, promovendo uma gestão mais eficiente e sustentável do lixo urbano.
+O **EcoRota** é um sistema que atende às necessidades da comunidade de **Crateús–CE** quanto a coleta seletiva, tendo sido desenvolvido como parte do **Projeto Integrador IV** da _Universidade Federal do Ceará (UFC)_. Seu foco principal é comunicar para a população as ações dos coletores.
 
 ## 🎯 Propósito
 
-O projeto visa identificar áreas com maior concentração de descarte irregular por meio de cadastro das regiões gerenciadas por usuários administradores da aplicação. Com esses dados, o sistema é capaz de:
-- Otimizar as rotas dos coletores.
-- Reduzir o tempo e os custos operacionais.
-- Melhorar a cobertura e a eficiência da coleta.
-- Incentivar a participação ativa da comunidade.
+O projeto visa exibir informações relevantes a respeito da RECICRATIU:
+* **Rotas de coleta**
+* **Mapa interativo (c/ solicitação de localização)**
+* **História da RECICRATIU**
+* **Ecopontos (Parceiros que já contribuíram / "Como contribuir?")**
+* **"Como participar da coleta seletiva?" (Cartilha)**
+* **Solicitação da reciclagem de óleo e eletrônicos**
+* **Link do disque coleta seletiva (QR Code)**
+* **Sobre [o site e seu desenvolvimento]**
 
 ## 🧠 Inteligência e Inovação
 
-A proposta do EcoRota se destaca por integrar **tecnologia**, **cidadania **e **sustentabilidade**. A coleta de dados em tempo real permite decisões mais ágeis e precisas, enquanto o envolvimento da população fortalece o senso de responsabilidade ambiental.
+A proposta do EcoRota se destaca por integrar **tecnologia**, **cidadania ** e **sustentabilidade**. A exibição dos dados em tempo real torna a comunicação mais ágil e precisa, incentivando ainda mais o envolvimento da população e interessados e fortalecendo o senso de responsabilidade ambiental.
 
 ## 🏙️ Impacto Esperado
 - Redução de focos de lixo acumulado.
 - Melhoria na qualidade de vida dos moradores.
 - Fortalecimento da consciência ecológica.
 - Criação de um modelo replicável para outras cidades.
+- Melhor divulgação dos ecopontos
