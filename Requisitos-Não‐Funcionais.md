@@ -14,7 +14,7 @@
 * O mapa interativo deve carregar inicialmente em até 4 segundos  
 * Tempo de carregamento < 4s em conexão 3G simulada
 ### RNF06 - Usabilidade
-* O site deve atender padrões de acessibilidade                 
+* O site deve atender padrões de acessibilidade (eMAG)                 
 * Conformidade ≥ 95% com WCAG 2.1 nível AA em auditoria automatizada
 ### RNF07 - Escalabilidade
 * O sistema deve suportar carga simultânea de usuários            
