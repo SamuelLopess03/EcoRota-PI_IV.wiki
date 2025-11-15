@@ -11,8 +11,8 @@ Este documento reúne todos os casos de uso do sistema **EcoRota**, responsável
 - [CU08 – Administrar Assinantes de Notificações](#cu08--administrar-assinantes-de-notificações)
 - [CU09 – Gerenciar Problemas Reportados](#cu09--gerenciar-problemas-reportados)
 - [CU10 – Autenticar Administrador](#cu10--autenticar-administrador)
-- [CU11 – Editar ou Remover Rota Existente](#cu11--editar-ou-remover-rota-existente)
-- [CU12 – Editar ou Remover Ecoponto](#cu12--editar-ou-remover-ecoponto)
+- [CU11 – Editar ou Remover Rota Existente](#cu11--editar-ou-remover-rota-existente-opcional-mas-recomendado)
+- [CU12 – Editar ou Remover Ecoponto](#cu12--editar-ou-remover-ecoponto-opcional-mas-recomendado)
 
 ### **CU01 – Consultar Rota e Dia da Coleta**
 
