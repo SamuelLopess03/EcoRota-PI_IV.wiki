@@ -159,7 +159,7 @@ A lista de assinantes permanece atualizada.
 
 ---
 
-# CU09 – Gerenciar Problemas Reportados
+### **CU09 – Gerenciar Problemas Reportados**
 
 **Ator:** Administrador  
 **Pré-condição:** Administrador autenticado  
