@@ -87,9 +87,9 @@ Este documento reúne todos os casos de uso do sistema **EcoRota**, responsável
 
 ---
 
-### **CU05 – Cadastrar Ponto de Coleta Externo**
+### **CU05 – Cadastrar Ecoponto**
 
-**Ator:** Administrador da Secretaria de Meio Ambiente  
+**Ator:** Administrador  
 **Pré-condição:** O administrador está autenticado e possui permissão de cadastro  
 
 **Fluxo Principal:**
@@ -210,7 +210,7 @@ O administrador está autenticado e com acesso ao painel de gerenciamento.
 
 ---
 
-### **CU11 – Editar Rota Existente (opcional, mas recomendado)**
+### **CU11 – Editar ou Remover Rota Existente (opcional, mas recomendado)**
 
 **Ator:** Administrador  
 **Pré-condição:** Rota previamente cadastrada  
@@ -218,8 +218,9 @@ O administrador está autenticado e com acesso ao painel de gerenciamento.
 **Fluxo Principal:**
 1. O administrador acessa o módulo **“Rotas”**.  
 2. Seleciona uma rota existente.  
-3. Altera dados como **bairro**, **horário**, **dia** ou **setor**.  
-4. O sistema salva as alterações e atualiza o mapa.  
+3. Altera dados como **bairro**, **horário**, **dia** ou **setor**.
+4. Ou remove a rota existente.
+5. O sistema salva as alterações e atualiza o mapa.  
 
 **Fluxo de Exceção (Dados inconsistentes):**
 - O sistema detecta sobreposição de rotas ou duplicidade.  
@@ -230,7 +231,7 @@ A rota em questão será alterada para refletir o cenário mais atual.
 
 ---
 
-### **CU12 – Editar ou Remover Ecoponto**
+### **CU12 – Editar ou Remover Ecoponto (opcional, mas recomendado)**
 
 **Ator:** Administrador da Secretaria  
 **Pré-condição:** Ponto de coleta previamente cadastrado  
