@@ -13,6 +13,7 @@ Este documento reúne todos os casos de uso do sistema **EcoRota**, responsável
 - [CU10 – Autenticar Administrador](#cu10--autenticar-administrador)
 - [CU11 – Editar ou Remover Rota Existente](#cu11--editar-ou-remover-rota-existente)
 - [CU12 – Editar ou Remover Ecoponto](#cu12--editar-ou-remover-ecoponto)
+- [Visualização dos Diagramas de Casos de Uso](#visualizacao-dos-diagramas-de-casos-de-uso)
 
 ### **CU01 – Consultar Rota e Dia da Coleta**
 
@@ -297,3 +298,11 @@ A rota é atualizada ou removida conforme a ação executada.
 
 **Pós-condição:**  
 O ecoponto é atualizado ou removido do sistema.
+
+---
+
+### 🔍 **Visualização dos Diagramas de Casos de Uso**
+
+Você pode acessar os diagramas de casos de uso desenvolvidos na plataforma **Lucidchart** através do link abaixo:
+
+🔗 [Clique aqui para visualizar os diagramas no Lucidchart](https://lucid.app/lucidchart/3db3d231-58a8-42e8-af8b-cb6758efbed8/edit?view_items=.Q4MeaXKLHhP&page=.Q4MUjXso07N&invitationId=inv_358af30b-2700-49ba-8370-73b43fff79a4)
