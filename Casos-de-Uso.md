@@ -301,7 +301,7 @@ O ecoponto é atualizado ou removido do sistema.
 
 ---
 
-### 🔍 **Visualização dos Diagramas de Casos de Uso**
+### **Visualização dos Diagramas de Casos de Uso**
 
 Você pode acessar os diagramas de casos de uso desenvolvidos na plataforma **Lucidchart** através do link abaixo:
 
