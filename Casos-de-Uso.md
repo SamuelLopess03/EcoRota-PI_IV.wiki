@@ -27,20 +27,12 @@ Este documento reúne todos os casos de uso do sistema **EcoRota**, responsável
 3. O sistema exibe o dia e horário da coleta para aquele endereço.
 4. O sistema destaca a rota correspondente no mapa interativo.
 
-**Fluxo Alternativo 1 (Endereço não encontrado):**
+**Fluxo Alternativo (Endereço não encontrado):**
 
-- Se o endereço não for localizado:
+- Se o endereço não for localizado (geolocalização falhar, por exemplo):
   - O sistema exibe a mensagem: **"Endereço não encontrado. Verifique a sua localização."**
-
-**Fluxo Alternativo 2 (Usuário insere a localização manualmente):**
-
-- Caso o usuário não utilize a localização automática:
   - O sistema solicita que ele insira manualmente a sua localização (bairro ou endereço aproximado).
-
-**Fluxo de Exceção (Sistema indisponível):**
-
-- Se o serviço de geolocalização falhar:
-  - O sistema exibe mensagem de erro e sugere consulta manual via lista de bairros.
+  - O sistema valida essa localização por meio da sua lista de bairros cadastrados.
 
 **Pós-condição:**  
 O usuário visualiza dia, horário e rota de coleta para o seu endereço.
