@@ -99,5 +99,5 @@
 ### RF26: Editar Ecopontos - DESEJÁVEL
 * O administrador deve ser capaz de editar as informações de um ecoponto (em especial sua localização que é variável).
 
-### RF17: Remover Ecoponto - ESSENCIAL
+### RF17: Remover Ecoponto - DESEJÁVEL
 * O administrador deve remover cada ecoponto manualmente.
