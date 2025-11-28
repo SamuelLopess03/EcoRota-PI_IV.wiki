@@ -1,5 +1,5 @@
 ## Marco 1
-Até dia 17/11 '25.
+Acompanhamento dia 17/11 e apresentação dia 02/12 (2025).
 * Documento de visão e escopo do projeto.
 * Levantamento de requisitos funcionais e não funcionais.
 * Modelo ER inicial.
