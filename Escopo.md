@@ -8,26 +8,34 @@ O projeto consiste no desenvolvimento de um site informativo que servirá como u
 * Visualizar as rotas de coleta em um mapa interativo da cidade de Crateús.
 * Usar a geolocalização do navegador para identificar e destacar automaticamente a rota de coleta do seu endereço.
 * Consultar a data da coleta para seu endereço.
-### 2. Notificações
-* Cadastrar um e-mail para receber lembretes automáticos 24 horas antes do dia da coleta em sua rua.
-### 3. Interação e Feedback
-* Reportar problemas relacionados à coleta (ex: coleta não realizada, material não recolhido), informando endereço, data, tipo de problema e, opcionalmente, anexando uma foto.
+### 2. Interação e Feedback
 * Solicitar a reciclagem de materiais específicos como óleo e eletrônicos.
-### 4. Informações
-* Consultar um mapa de Ecopontos (pontos de coleta externos), com detalhes sobre endereço, materiais aceitos e horário de funcionamento.
+### 3. Informações
 * Acessar informações institucionais sobre a RECICRATIU (história, missão, visão, valores).
 * Visualizar instruções e orientações sobre como separar e embalar corretamente os materiais para a coleta.
 
 ## Para o Administrador (Gestor da RECICRATIU/SEMAM)
-### 1. Gestão de Conteúdo e Operações
+### Gestão de Conteúdo e Operações
 * Autenticar-se em um painel administrativo seguro.
 * Cadastrar, editar e remover as rotas de coleta, associando-as a bairros, dias e horários.
 * Cadastrar, editar e remover os Ecopontos no mapa.
-### 2. Gerenciamento de Usuários e Interação
+
+
+***
+
+# O QUE _TALVEZ_ SERÁ FEITO
+## Para o Cidadão (Usuário Público)
+### 1. Notificações
+* Cadastrar um e-mail para receber lembretes automáticos 24 horas antes do dia da coleta em sua rua.
+### 2. Interação e Feedback
+* Reportar problemas relacionados à coleta (ex: coleta não realizada, material não recolhido), informando endereço, data, tipo de problema e, opcionalmente, anexando uma foto.
+### 3. Informações
+* Consultar um mapa de Ecopontos (pontos de coleta externos), com detalhes sobre endereço, materiais aceitos e horário de funcionamento.
+
+## Para o Administrador (Gestor da RECICRATIU/SEMAM)
+### Gerenciamento de Usuários e Interação
 * Gerenciar os e-mails cadastrados para receber notificações (ativar, desativar, remover).
 * Visualizar, gerenciar e responder aos problemas reportados pelos cidadãos, atualizando o status de cada relato (ex: "Em análise", "Resolvido").
-### 3. Análise de Dados
-* Consultar estatísticas agregadas sobre as taxas de reciclagem por bairro.
 
 ***
 
