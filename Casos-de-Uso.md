@@ -297,4 +297,4 @@ O ecoponto é atualizado ou removido do sistema.
 
 Você pode acessar os diagramas de casos de uso desenvolvidos na plataforma **Lucidchart** através do link abaixo:
 
-🔗 [Clique aqui para visualizar os diagramas no Lucidchart](https://lucid.app/lucidchart/3db3d231-58a8-42e8-af8b-cb6758efbed8/edit?view_items=.Q4MeaXKLHhP&page=.Q4MUjXso07N&invitationId=inv_358af30b-2700-49ba-8370-73b43fff79a4)
+🔗 [Clique aqui para visualizar os diagramas no Diagrams](https://app.diagrams.net/?src=about#G1SXuRMja-Ffho9EEYSPNRC_-426q1p7v0#%7B%22pageId%22%3A%22P6YnYKAdZVh7untjKx95%22%7D)
