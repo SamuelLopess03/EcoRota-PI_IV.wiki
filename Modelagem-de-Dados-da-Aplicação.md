@@ -51,6 +51,8 @@ Representa uma rota operacional realizada pelos caminhões de coleta.
 - horario_fim  
 - data_criacao
 - data_atualizacao 
+- criado_por_admin_id
+- atualizado_por_admin_id
 
 ---
 
@@ -71,7 +73,10 @@ Unidade territorial usada para organizar o sistema.
 - area_geografica (opcional: polígono, CEPs, limites)  
 - populacao_estimativa 
 - data_criacao
-- data_atualizacao 
+- data_atualizacao
+- id_rota
+- criado_por_admin_id
+- atualizado_por_admin_id
 
 **Observações**  
 - Elemento central do modelo  
@@ -90,7 +95,7 @@ Usuário cidadão que deseja receber alertas sobre coleta.
 - id_assinante  
 - email  
 - endereco  
-- id_bairro (FK)  
+- id_bairro 
 - data_criacao
 - data_atualizacao
 
@@ -120,6 +125,8 @@ Ponto físico onde cidadãos depositam resíduos.
 - horario_fim 
 - data_criacao
 - data_atualizacao
+- criado_por_admin_id
+- atualizado_por_admin_id
 
 ---
 
@@ -141,6 +148,7 @@ Relato enviado por um cidadão sobre falha na coleta ou irregularidades.
 - id_bairro (FK) 
 - data_criacao
 - data_atualizacao
+- resolvido_por_admin_id
 
 **Observações**  
 - Sempre vinculado a um bairro  
@@ -150,50 +158,77 @@ Relato enviado por um cidadão sobre falha na coleta ou irregularidades.
 
 ### 1.2 Relacionamentos Conceituais  
 
-#### 1.2.1 Administrador  
-- Não possui relacionamentos diretos de cardinalidade com entidades de domínio.  
-- Interage apenas operacionalmente.  
+#### 1.2.1 Administrador <-> Rota 
+**Cardinalidade:** 1:N  
+
+**Justificativa:**  
+- Um administrador gerencia várias rotas.  
+- Uma rota é gerenciada por um admin.
 
 ---
 
-#### 1.2.2 Rota <-> Bairro  
-**Cardinalidade:** N:N  
+#### 1.2.2 Administrador <-> Bairro
+**Cardinalidade:** 1:N  
+
+**Justificativa:**  
+- Um administrador gerencia vários bairros.  
+- Um bairro é gerenciado por um admin.
+
+---
+
+#### 1.2.3 Administrador <-> Ecoponto
+**Cardinalidade:** 1:N  
+
+**Justificativa:**  
+- Um administrador gerencia vários ecopontos.  
+- Um ecoponto é gerenciado por um admin.
+
+---
+
+#### 1.2.4 Administrador <-> Problemas Reportados
+**Cardinalidade:** 1:N  
+
+**Justificativa:**  
+- Um administrador resolve vários problemas reportados.  
+- Um problema reportado é resolvido por um admin.
+
+---
+
+#### 1.2.5 Rota <-> Bairro  
+**Cardinalidade:** 1:N  
 
 **Justificativa:**  
 - Uma rota atende vários bairros.  
-- Um bairro pode ser atendido por mais de uma rota.  
-
-**Entidade Associativa:** `Rota_Bairro`  
-- id_rota (FK)  
-- id_bairro (FK)  
-- ordem_execucao (opcional: define prioridade no trajeto)  
+- Um bairro pode ser atendido por uma rota.  
 
 ---
 
-#### 1.2.3 Assinante -> Bairro  
+#### 1.2.6 Ecoponto -> Bairro  
 **Cardinalidade:** N:1  
 
 **Justificativa:**  
-- Todo assinante reside em exatamente 1 bairro.  
+- Um ecoponto é cadastrado em um único bairro.  
 
 ---
 
-#### 1.2.4 Problema Reportado -> Bairro  
+#### 1.2.7 Problema Reportado -> Assinante
 **Cardinalidade:** N:1  
 
 **Justificativa:**  
-- O problema sempre ocorre em um bairro específico.  
+- O problema é criado por apenas um assinante.
+- Um assinante pode criar vários problemas.  
 
 ---
 
-#### 1.2.5 Ecoponto -> Bairro  
+#### 1.2.5 Assinante -> Bairro  
 **Cardinalidade:** N:1  
 
 **Justificativa:**  
-- Cada ecoponto está localizado em um único bairro.  
+- Cada assinante só pode pertencer a um único bairro.
+- O bairro pode ter diversos assinantes. 
 
 ## 2. Diagrama Entidade-Relacionamento (ER)  
 
 Este capítulo apresenta o **Diagrama Entidade-Relacionamento (ER)**, que ilustra de forma visual as entidades do sistema de coleta de lixo inteligente e seus respectivos relacionamentos. O objetivo é fornecer uma visão clara e estruturada das conexões entre usuários, bairros, ecopontos, rotas e problemas reportados, servindo como base para a modelagem lógica e física futura.  
 
-🔗 [Acessar o diagrama ER](https://viewer.diagrams.net/?tags=%7B%7D&lightbox=1&highlight=0000ff&edit=_blank&layers=1&nav=1&title=Diagrama%20Entidade%20Relacionamento.drawio&dark=auto#R%3Cmxfile%3E%3Cdiagram%20name%3D%22P%C3%A1gina-1%22%20id%3D%22kwAca-EZIxRdLIwu0Nh4%22%3E7V1dc9o4FP01eUwGyx%2FAY0Pa7kO7m22m2%2FSJEbaC1doWI4sC%2FfUrYxtsoySq4YIh6mSmWJaFrXPP1b1HEr6yR%2FHyI8ez8DMLSHSFesHyyr67QgjZni3%2Fy0pWeYmFvF5eMuU0KMq2BQ%2F0NykKy2pzGpC0VlEwFgk6qxf6LEmIL2plmHO2qFd7YlH9W2d4SnYKHnwc7ZZ%2Bo4EI89IB6m%2FL%2FyJ0GpbfbHnD%2FMwE%2Bz%2BnnM2T4vsSlpD8TIzLZopnTEMcsEWlyH5%2FZY84YyL%2FFC9HJMr6teyx%2FLoPz5zd3DInidC54L9rO3pEX1G6%2BO7%2F6117P5Jf1nV%2Ft5Wi4VSsyt5JFzSOsHww%2B%2FaJJeKhONOTx35Io%2BATXrF5dnUqZHeUR7ch4%2FS3rI8jecqSBfI0FwX4yKvVeMiuLNrkJJV17stbshpFn%2FGyVvETTkV5NyyK8Cylk%2FX9ZRfGmE9pcsuEYHFRCUd0msjPvmyL8PKZ8ruyHHmcP%2F8vHM2L538XxDShqeBYMF6cJVyQZaXDij7%2FSFhMBF%2FJKmHFYFDPy69bbK1rYxhFM%2FagOC5INHCdwsAL455u2t6iLD8UQP8B6JbCdl6yjoopyIcWayQ5%2B0lGLJL9Yd%2BtjV72I42iRlE6wz5Npp%2FIU%2FY1zrbkS9E3WRGTnfkUrakR0iAgSQYtE1jgycbOZowmYt0P7q38kz016t24V668p5E8trbH8i%2BrzsWIJRlkdP2ERBrJgmSGUoNb4na7CKkgD%2FK2spKFdHCZYYq4NNoda5Bd28YE7N7zFlAgjjwgwAcG7%2FZ4JzgmUIi7UIgPDeLtEScxphEU5AMoyMtYymDeBvMZTtMF48E4xGkIhb2MG%2FcH%2F6sQPz7%2BsxArd5yQ%2BP4RPeFv12ZE3wN7nxMsKEvGARZgrt5yoLB3DfbtsZ%2FPMtBhke%2BDuXxk0rfX07cv8nnagYu83bTNGtTTNuTU0Xb6YGmbrUn00iwM02HyNmtwpLzNcgziHcncmpiDZW6W7nBuMFdhHuBVOl4Q8hMK%2BEPkb8owTjGWG9z1Y3gZOxB%2FHcWL1QyM9gfJ4NSwegb%2FPfBfB6djQeE8%2FkESODWiilkYA72%2BXJcEsMAfIn9TunxD%2Bc7JNjuxfQ8KfEP6juk2O9DbUA4fGd1GQ7d577O1wbXCFw1fl26snmfVY%2FtDkF2NuK52gwzbL0O7QbrajUH8YrQbpLvQwmCuwhz7PpkJEoxjOapziqMUygLAJuGR7sILYwGvqDiZkAeW0cHNw5tx%2Fq2qOOWXG%2BgvV8VRA6%2B7%2BMYAr47tpf%2BUtz9hPGQMLtAHE3K0Z%2BwM%2Fues5KixN1le9yVcD8zzGx1PQ8d7mE9Sn9OJrN1KyVPsnWkqef3GIixvAIW4bnxvG75fho5n63p4g7gyrD%2FkXgoIIU89rCscuwFdX8gLAjm4nJ96Z%2BtOyBvYT5jJwal3xtV3PpiH20ajvSvaoH%2BiNB5QwlNM3JlErgnxF5IZEAnG95zJpuN26ZzOwgzkNjbVuEMo5HUn7EoTMaw%2F84SulAoM4u02SufcB11lD7ZAw9Ee4w32qs01JBPyZlmQd3a5naMd3Bvo1TPzYt7tBRlq2HUn5wzsyqieR2MsZFAaxiS7py5ndWr8tSUdg796tBdMphPnl9I5uvsrDPAn1PIAV2UY4ndezANcl2HY33ExD25VhmPEPA0x7%2B99vbvOj%2BM012XA%2FTiOo6vjOYbwl6Hjubo6nkFchfh5brDSDeoM5irMIxnSiXkAhjvctirdcM7grsSdJVNQ4OGWZOjuqDTAq4Afvb8HgxxMsnN1J2kM5krJjs3mUZ67ywZp3PUFGUram2i%2B%2B%2BINnHRnIvuuizdwwp2eeBPiWfaRhyyezOU93AZsvhVIZoRTeTuZEFJWud8WvdahO1rKLr8yeYcm7abDPEX3Nl4F4zZfE9HvQ3V34WhJsPOCpN3%2BZ3PuEw3sKkCRJHiXvZ9py7hKR6%2Ffm0SCgkH5tQLzKdHhfAUOdZ9zko2Cv%2BqPperA4tL7%2FLeGNhjYdQz6zdfx5N1xv%2FmFog%2FPNOQNX2kof%2BSdhtZ4bp6nPcSlLRXvzip81tXmV8qrSL9oIxVY1yJlxftVQFWRq2QUz1lwmzGG%2Bjh6V5RPCilToVJqU0wJ97Il%2BJshqMDsusE%2F9vSUEhi0rM4QkiypeKx8%2Fp59lmNYfnS3rJy6W%2F0Zicv9NdAkthvc84YtSexarzQETWK0J4kVg%2BilkxidisO23lv1ThvDMN%2Bfc7AIxuodLYQpZ3AP4jHt3ZektPCY1uE9pn2ksMfqNabs%2Bn10M2hsp9b1mhZCw5th5Z9bt4mBc9PrOZuzjW8Bdqnlyv%2FWLlWxdODSXerp4qLSKjvEcoC46FjJzbDXILnVnuTDZmiE3J22gKlcLutvTeXSuk5BZeuNRUcOOoPoaEKyOTOw8Kjfr%2Fe%2B7di1cfIAP1%2Bi7nv7gF60BHJPL7rxnN%2BrjnOvWOlI2aXX8Hxo%2BCKK2lFTM3Z2%2Bi%2B2C%2B1cnX2dq%2F3m4qQGgKWUeATn6nac4NY5hUkWKiOLEki3fxCGN9tFzXWR0Jz29uW0%2B%2BYDJut4pD4HPYkmfjQPyNFCpiFynkdwvyDpkIKS01VBCR0pSLKcRq458Fpq8FZThN9pCdpr7qsYKdYrXHokdDrFyD2kYnQYGgPkOscLhRpA9pv%2BV5vG1mstAdO4XF%2FYmsbum1eLmoi1YbE85IyJanXZOeFnFpCsxv8%3D%3C%2Fdiagram%3E%3C%2Fmxfile%3E)
+🔗 [Acessar o diagrama ER](https://viewer.diagrams.net/?tags=%7B%7D&lightbox=1&highlight=0000ff&edit=_blank&layers=1&nav=1&title=Diagrama%20Entidade%20Relacionamento.drawio&dark=auto#R%3Cmxfile%3E%3Cdiagram%20name%3D%22P%C3%A1gina-1%22%20id%3D%22kwAca-EZIxRdLIwu0Nh4%22%3E7V3vc5s4E%2F5r8jEexE%2FzsUnavjPX3uWS6bXpl4xsFJsrRj6Qa7t%2F%2FStsZIMQjgyIkEadzNQIIYOefVa7q118YV0vNh8TuJx%2FxgGKLkwj2FxYNxemaRqmS%2F%2FLWrb7FmC4ecssCYO87dhwH%2F5CrGPeugoDlJY6EowjEi7LjVMcx2hKSm0wSfC63O0JR%2BVvXcIZqjTcT2FUbf0aBmS%2Bbx2b3rH9fyiczdk3A9ffn5nA6Y9Zgldx%2Fn0xjtH%2BzAKyYfJnTOcwwOtCk%2FX%2BwrpOMCb7T4vNNYqyeWUztr%2FuQ83Zwy0nKCYyF%2FxzaUXfzC9mun6Y%2Fu1euv%2FGP8GlVx0lHzglWzY76TpcRJA%2BmHX1hGNyn58x6PF0HkbBJ7jFq%2BzqlNDpYEdXc5yEv2h%2FGNFTgDbQ0wnJwaciU%2Bxxn12Zj5mglPa5ZbcEuKbPcFPq%2BAmmhN0NjiK4TMPJ7v6yCxcwmYXxFSYEL%2FJOMApnMf08pWOhhD3T%2Fq6ATY%2F3z%2F8TRqv8%2Bd8FizAOU5JAgpP8LEoI2hQmLJ%2FzjwgvEEm2tMu8IDCmkfNhfZSug2CwYRx%2F5Jr7ppxHrj8aO7mU5xI%2BO3zBEWr6IUf7DOSBQIBOiUhBHuiTkx2cCf6BrnFEJ8W62Uk%2BncwwirimdAmnYTz7hJ6yr7GPLXf5BGVNmM7oU7TjxzwMAhRn%2BGICCZwchG2Jw5js5sG5on90%2Bq6NkXPh0Hu6psfgeEz%2Fsu4JucZxhlu4e0JEJWWNMmkpYU7Bu1rPQ4Lu6W1lLWuq5TLpJAsmuRWRoFPbRA4so14McsyZLu0c8LHGuzneMVwgVYg7qhD3NeLNEUcLGEaqIB%2BrgpwZVBrzJpgvYZqucRI8zmE6V4U9NR7bg%2F%2BFkH8%2F%2FrUmW%2BcxRovbb%2BYT%2FHqpV%2FQW2E8TBEmI48cAEmWqHtiqsHc09s2xXy0z0NUi7ylT%2Bab24Z734e7o8zQE16z6bmBc9t0cC5TQtm1DFdqWJNGZWGimq%2FHbDiKg2m%2Bj8qwRH4bnxmOuzHMDssu5xlyEeQC36eMaoR%2BqgO%2FCfxOacYK1XOMub8NT2wFNd1Y82S6V0b4TD04Mq6vxb4H%2Fzjh9JKE6jd%2BJAydGVLAVo6GXD9fFgVrgu%2FDfhCpfU35wYZuKbW%2BoAl%2BTfmBxmwr0VgfQ37t%2F%2FHHvQWTcf7c%2FbtLL2d3Yu7S0rdea%2BCh4nGwfYbY%2F%2F5i59oYyMXCViYEO6LRXAZwYKJIBX5XtZ%2BoQrkQI9%2F0U7wSvGb7O81FczyoD7vmqorimLOlNTfrfI4prykZxNeIixF9lFNeUTbnSmIswh9MpWmZr%2B4Ku8EkIo1SVBChLxzFlU7C0BAht%2FGM8Nwvpq4JfYUaOXuffajyXfbmG%2FveN54qBl03D08CLbXuqP%2BntT3Ayx1idoa8spCu9d6%2Fxrw%2FoDD%2BmK8Zee3nD38zpIpQbzxzny%2Fefyx%2Bbu%2FSXv%2FG%2Bzj58kc6%2F1uDXgt9fQL%2BLYK5QCmS3dbQU1Kv%2FvqTAUhbvE%2B3u6ZA%2Bj%2Fb9apJOk3BCezdBWFRWywf1gW3wzFcV1ZfeyrM09X%2BPqL4la%2B9pxIVOfpc1lirC%2BmIjX3aF16CLQIdBQJeX1xfLt2QT9TTsLxjXURfL16p%2B8K69uvJa6belaPRfKKinMKAv2MbXrhwP8R3KBIh67rcJpkMvmuEsUWsLDIez7lW9IsmS3b1nEqJJ%2F8r9OVa2rRFv9v6UPfWVFt8py9aypZd4jb2o5hZlkbxlZuO9OtfOlrbtNfTiNB2yGnZ2lhh22Z16DbvQqE%2BiR0ioTTpfoOyehuzUifGXjuho%2FMWrPcHUm3h9Hp0tW3apga8J5aXtNu76StASbtBL79Jp8AXgJyjF0c%2BeKu7UJWpp1T%2F4aG4niVpi9LX%2BH3g0V12tra2juRLR3D9bb9VJ1NsCg39torJQri0byrU143%2BPUK4jG8rViIsQf50Ft7JWncZchHlEbTqyCpThrq7MVtae07gLccfxTCnw6pJyZCvsNfAi4K%2Ff3yqDXFnU1pHdp9OYizBf4uUq2jvvdMBwMfSUHCHttTU%2F%2FOiNugJbbdkPPXqj7qWJ2sJvuXOTNP8hjBd9TaJsioYGvlblv67iWrEYyKZsaDGo1%2F2vqrpWbALkBiAKKr%2Freyqqj%2BLgXfZrwUeQC5O1%2BxVfFOSg7a8lMJkhGTErzLF46hKUGd0%2Fy3crmpf80tv9my5ZqNznIuWuYZWHSPEqmaLbw%2FsxP9QNNC4P5LE4KRto%2F8iVgXYwHZ6nOXJM2vJfcs5pcnH4uawigCehL8C62xQpEK4AqoggbDck2QvzVSb44RRG7%2FL2Sb51UqUPGI3%2BlCaLEPFNQ%2FwPRm8OG3txOBsBPz2lSA1gQDXV0CYk3wqfH7LPVCHuj242hVM32%2FPoyUo1VdNzDDqi59jgBuKL1VXT02xJT4Eo9EZPYzQCL0NP7sXBLCypnp0sQUGKnTsZ3DfdwPV3cvfuIfrv%2FXx99c%2FfibMKLofKYqunRRbYgI9hcEDK0tgD45Ff%2BOeUhrXpQmIY9uGsxylzxRxnZU2NOS7IiumT4y%2B0BHMWWH8cZ0VJA%2BL4gdcPeb%2F2HO9ppQaWW8bRHDfkODCfG0kxj1nBUmMeM8F6IVN6IGs1Z6kp5LHVIY%2Bt7nlsvCoeO9xrnVzbKi25TVl9sLiZg%2BydHFc1x%2B22HK8KyltYq%2FlAVG8cdwbH8e7t8b6CXhWOe6AbjlfGHdv9stpty2pHr9zmJRddVsjqLr1se6CsNvtauXkcAfWFGxJ5zL0KxAc9E7mtKy3Ypnp7y3N%2FrrTTpSvdishDW2oBh4nPL4nSnOSDaH0vrk5bt9jRbrFpmhxonXDyVETqmXqsOVxmH5M5XkxWabZNjpKQfnVWzsRab49Nz%2B2MVyqiKkjQ8Z9wsmj2WgNXsDnO5O%2FAE34ZdMb1mMnulgtn2BzmDE%2BzMrgwVjbD%2FKac41mKJlhQUT6ECZ6gLLO%2FPwlWN8GC5K8hTHAYT6NVgNTNsMGFmH2rAx0hTKwS5FUNYYYTNAtTek7ZFJuGP3LNnib5nKylgvV5CrCGbmRMH%2Bdb8aDgSGaHR09yd8RcSYXup1%2FB%2Fgyjp9bMoRMCt4UOeS5erRXkcVawOy6C%2Flx34AFORvbfX5frUb7YYFGpc01uiwtn2eqSRoSiyAx%2BGYv7FC%2FelsHNnpo5wYADrROLW4zXOSldavVQrk9A9%2FrE7CmcZXncEu37I7Nh9pdjPT%2BWai6bLbkMqmbDG4hoVfIzgYptZfGED9T7eAnTrRMPRDzLdoc6Ewx1995TojPrjbB6k8bmXMvGthE3kOX1bBs5bfVpNcz8BowjfgOfG0ChNu3SR%2BuG5wqMo77y4nnPxOM9E%2BmEWpcfiLsXxTQ%2Bp2zlpFxps6gnIsuVqfRvFl2YbsTKEOMZPZplR7u3aq6yovyUdaBPXe4jDeGZdpTLcauTjQgxJmaHyrWboiMFyrWvcoVxZcuuoXIFBiurrxtJtXa1WmpXJlhau%2FalXbt0hzoqHzzDHTrGv48h74fiuZr4t6QG6NuNqrGZTM6INk5qAee87nzsu9z9mdA3n4Bp8S8MkY6Y8QP5%2FSqutt6dqb27XkPfojcFDsEqVB4sczi6mr5Xj1o7I69hsuxJvAaXLTsMFW9X3rjhnVSXfH%2BQx0vltLZnGCNm3DIx4vPEZBW3ax3H6ktZn5Gse1Ky37Sy7i8Ux754QIrkHG9RsY2pKDP4XA009s%2FTQHx%2Fli1c65sCdsviC55RWa5bUVkOXyMg%2FW4OH%2FBjsaftS4Ux8jVWYYxTb9xR5n9noIkSo4cJxqTYnc7Q%2FDMOUNbj%2Fw%3D%3D%3C%2Fdiagram%3E%3C%2Fmxfile%3E)
